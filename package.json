@@ -1,0 +1,50 @@
+{
+  "name": "takeout2flickr",
+  "version": "0.1.0",
+  "description": "Transfer your Google Photos Takeout export to Flickr — albums, dates, tags and privacy preserved — with a guided double-click wizard and single-file executable.",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "takeout2flickr": "./src/index.ts"
+  },
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "wizard": "bun run src/index.ts wizard",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "build": "bun build src/index.ts --compile --minify --outfile dist/takeout2flickr.exe",
+    "build:win": "bun build src/index.ts --compile --minify --target=bun-windows-x64 --outfile dist/takeout2flickr.exe",
+    "build:linux": "bun build src/index.ts --compile --minify --target=bun-linux-x64 --outfile dist/takeout2flickr-linux-x64",
+    "build:mac": "bun build src/index.ts --compile --minify --target=bun-darwin-arm64 --outfile dist/takeout2flickr-macos-arm64",
+    "build:mac-x64": "bun build src/index.ts --compile --minify --target=bun-darwin-x64 --outfile dist/takeout2flickr-macos-x64",
+    "build:all": "bun run build:win && bun run build:linux && bun run build:mac && bun run build:mac-x64"
+  },
+  "keywords": [
+    "google-photos",
+    "google-takeout",
+    "flickr",
+    "photo-migration",
+    "backup",
+    "cli",
+    "wizard"
+  ],
+  "author": "TCDooM",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TCDooM/takeout2flickr.git"
+  },
+  "homepage": "https://github.com/TCDooM/takeout2flickr#readme",
+  "bugs": {
+    "url": "https://github.com/TCDooM/takeout2flickr/issues"
+  },
+  "dependencies": {
+    "yauzl": "^3.2.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "@types/node": "^22.10.0",
+    "@types/yauzl": "^2.10.3",
+    "typescript": "^5.7.0"
+  }
+}
